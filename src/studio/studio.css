@@ -1,0 +1,42 @@
+/* The yoga studio's own screens: a calm teal, the studio's brand color. */
+.studio-page { max-width: 1320px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.studio-hero { margin-bottom: 2rem; }
+.studio-kicker { margin: 0 0 .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0f766e; }
+.studio-hero h1 { margin: 0; font-size: 2.4rem; line-height: 1.15; letter-spacing: -.02em; }
+.studio-live { display: inline-flex; align-items: center; gap: .5rem; margin: .9rem 0 0; font-size: .95rem; color: #0f766e; font-weight: 600; }
+.studio-live-dot { width: .6rem; height: .6rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16,185,129,.6); animation: studio-pulse 1.6s infinite; }
+@keyframes studio-pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.55); } 70% { box-shadow: 0 0 0 .6rem rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+.studio-error { color: #b91c1c; }
+
+.studio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+.studio-card { display: grid; grid-template-columns: 5.2rem 1fr auto; gap: 1.1rem; align-items: center; padding: 1.2rem 1.3rem;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+.studio-card.is-booked { border-color: #0f766e; box-shadow: 0 0 0 1px #0f766e inset; }
+.studio-when { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 5.2rem; border-radius: 12px; background: #ecfdf5; color: #0f766e; }
+.studio-day { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.studio-time { font-size: 1.25rem; font-weight: 700; color: var(--color-text); }
+.studio-body h2 { margin: 0 0 .3rem; font-size: 1.35rem; }
+.studio-meta { margin: 0; white-space: nowrap; color: var(--color-text-muted); font-size: 1rem; }
+.studio-level { margin-left: .5rem; padding: .1rem .55rem; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: .78rem; font-weight: 600; }
+.studio-spots { display: flex; align-items: center; gap: .7rem; margin-top: .55rem; }
+.studio-bar { flex: 0 0 8rem; height: .45rem; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.studio-bar span { display: block; height: 100%; border-radius: 999px; background: #0f766e; transition: width .6s ease; }
+.studio-bar.is-big { flex: 1; height: .9rem; }
+.studio-spots-label { white-space: nowrap; font-size: .95rem; font-weight: 600; color: #0f766e; }
+.studio-spots[data-free="0"] .studio-spots-label { color: #b45309; }
+.studio-btn { min-width: 6.5rem; padding: .7rem 1.1rem; border: 0; border-radius: 10px; background: #0f766e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.studio-btn:hover { background: #115e59; }
+.studio-btn:disabled { background: #cbd5e1; color: #64748b; cursor: default; }
+.studio-btn.is-booked { background: #ecfdf5; color: #0f766e; box-shadow: 0 0 0 1px #0f766e inset; }
+
+.studio-list { display: flex; flex-direction: column; gap: .7rem; }
+.studio-row { display: grid; grid-template-columns: 3.5rem 4rem 1fr auto auto; gap: 1rem; align-items: center; padding: 1rem 1.3rem;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; font-size: 1.05rem; }
+.studio-link { border: 0; background: none; color: #b91c1c; font: inherit; cursor: pointer; }
+
+.studio-report { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.6rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; }
+.studio-report-row { display: grid; grid-template-columns: 15rem 1fr 4.5rem; gap: 1.2rem; align-items: center; }
+.studio-report-name { display: flex; flex-direction: column; }
+.studio-report-num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.studio-pack { max-width: 760px; }
+.studio-price { margin: .5rem 0 0; font-size: 1.6rem; font-weight: 800; color: #0f766e; }
