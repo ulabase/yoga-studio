@@ -32,15 +32,16 @@ You need [Node.js](https://nodejs.org) 22.18 or later and a free Ulabase service
 (`npx ulabase signup`, then `npx ulabase srv new`).
 
 ```bash
-npm install
 npx ulabase login --new-token
-MEMBER_PASSWORD='choose-one' npx ulabase setup --srv <your-service-id>
+npx ulabase app new --name my-studio --starter yoga-studio
+cd my-studio
 npm run dev
 ```
 
-The setup creates the collections, the permissions, the reports, the live updates and three
-demo members, `ada@example.com`, `ben@example.com` and `maria@example.com` (the studio), with the
-password you chose. Run it again whenever you like: it changes only what is missing, and
+`app new` downloads this app, installs its packages and runs its setup on the service you pick:
+the collections, the permissions, the reports and the live updates. To add three demo members,
+`ada@example.com`, `ben@example.com` and `maria@example.com` (the studio), run the setup again
+with a password of your choice: `MEMBER_PASSWORD='choose-one' npx ulabase setup --srv <your-service-id>`. Run it again whenever you like: it changes only what is missing, and
 `--dry-run` shows what that is first.
 
 The class pack of episode 7 needs your Stripe test keys: set them on the service's Stripe page in

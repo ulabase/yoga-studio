@@ -61,12 +61,6 @@ export const streams = [
   },
 ];
 
-const memberPassword = () => {
-  const p = process.env.MEMBER_PASSWORD;
-  if (!p) throw new Error('Set MEMBER_PASSWORD: the password of the demo members, for your service only');
-  return p;
-};
-
 const meta = async (service: ServiceClient, coll: string) => (await (await service.fetch(`/${coll}/_meta`)).json()) as Record<string, unknown>;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -96,23 +90,26 @@ export const studioSteps: Step[] = [
     },
   }),
 
-  step('the members and the studio manager', {
-    async check({ service }) {
-      for (const m of members) if (!(await service.userExists(m.id))) return false;
-      return true;
-    },
-    async apply({ service }) {
-      for (const m of members) {
-        if (await service.userExists(m.id)) continue;
-        await service.createUser(m.id, {
-          // never a default here: the members are real users of the service
-          password: memberPassword(),
-          roles: m.roles,
-          profile: { name: m.name, surname: m.surname },
-        });
-      }
-    },
-  }),
+  // three demo members, with a password chosen for this service; without MEMBER_PASSWORD (as when
+  // `ulabase app new` runs this setup) the step is left out, and sign-up makes the real ones
+  ...(process.env.MEMBER_PASSWORD
+    ? [step('the members and the studio manager', {
+        async check({ service }) {
+          for (const m of members) if (!(await service.userExists(m.id))) return false;
+          return true;
+        },
+        async apply({ service }) {
+          for (const m of members) {
+            if (await service.userExists(m.id)) continue;
+            await service.createUser(m.id, {
+              password: process.env.MEMBER_PASSWORD as string,
+              roles: m.roles,
+              profile: { name: m.name, surname: m.surname },
+            });
+          }
+        },
+      })]
+    : []),
 
   step('members read the classes', {
     check: ({ service }) => service.permissionExists('membersReadClasses'),
