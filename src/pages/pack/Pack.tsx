@@ -5,7 +5,11 @@ import '../../studio/studio.css';
 /**
  * Episode 7: the 10-class pack. The app asks the service for an order and goes to Stripe's
  * checkout; back here, the order says whether it was paid.
+ *
+ * The order's id is kept in sessionStorage before leaving for Stripe: the return URL is set on
+ * the service, and the fragment with the order does not always come back with the buyer.
  */
+const PENDING = 'yoga.pendingOrder';
 export default function Pack() {
   const auth = useAuth();
   const [busy, setBusy] = useState(false);
@@ -15,15 +19,21 @@ export default function Pack() {
   // back from Stripe: #order=<id>&secret=<secret>
   useEffect(() => {
     const f = new URLSearchParams(window.location.hash.slice(1));
-    const id = f.get('order');
+    const id = f.get('order') ?? sessionStorage.getItem(PENDING);
     if (!id) return;
     setPaid('waiting');
     let tries = 0;
     const poll = async () => {
       const res = await auth.api(`/orders/${id}`).catch(() => null);
       const order = (await res?.json().catch(() => null)) as { status?: string } | null;
-      if (order?.status === 'paid') return setPaid('paid');
-      if (++tries < 20) setTimeout(poll, 1500);
+      if (order?.status === 'paid') {
+        sessionStorage.removeItem(PENDING);
+        return setPaid('paid');
+      }
+      if (++tries < 20) return void setTimeout(poll, 1500);
+      // not paid after half a minute: a checkout left halfway, so the Buy button comes back
+      sessionStorage.removeItem(PENDING);
+      setPaid(null);
     };
     void poll();
   }, [auth]);
@@ -37,7 +47,8 @@ export default function Pack() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: [{ productId: 'pack-10', quantity: 1 }] }),
       });
-      const { checkout_url } = (await res.json()) as { checkout_url: string };
+      const { _id, checkout_url } = (await res.json()) as { _id: string | { $oid: string }; checkout_url: string };
+      sessionStorage.setItem(PENDING, typeof _id === 'string' ? _id : _id.$oid);
       window.location.assign(checkout_url);
     } catch {
       setError('The checkout could not start.');
