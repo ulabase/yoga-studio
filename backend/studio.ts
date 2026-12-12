@@ -53,6 +53,10 @@ export const aggregations = [
   },
 ];
 
+/** What an AI agent reads about each collection, to pick the right one (episode 8). */
+const mcpClasses = { enabled: true, description: "This week's classes of the studio: title, weekday, time, teacher and seats." };
+const mcpBookings = { enabled: true, description: 'The bookings of the signed-in member: one document per booked class, with classId.' };
+
 /** The live updates: every booking added or removed, without who made it. */
 export const streams = [
   {
@@ -203,5 +207,24 @@ export const studioSteps: Step[] = [
         priority: 150,
         apiKeys: { roles: ['schedule-reader'], 'max-expires-in-days': 365 },
       }),
+  }),
+
+  // episode 8: a member books from Claude; the agent signs in as the member, with the same permissions
+  step('members reach the MCP server', {
+    check: ({ service }) => service.permissionExists('membersMcp'),
+    apply: ({ service }) =>
+      service.putPermission('membersMcp', { roles: ['member'], predicate: "path-prefix('/mcp')", priority: 100 }),
+  }),
+
+  step('classes and bookings published on MCP', {
+    async check({ service }) {
+      const c = (await meta(service, 'classes'))['mcp'] as { description?: string } | undefined;
+      const b = (await meta(service, 'bookings'))['mcp'] as { description?: string } | undefined;
+      return c?.description === mcpClasses.description && b?.description === mcpBookings.description;
+    },
+    async apply({ service }) {
+      await service.fetch('/classes', { method: 'PATCH', headers: json, body: JSON.stringify({ mcp: mcpClasses }) });
+      await service.fetch('/bookings', { method: 'PATCH', headers: json, body: JSON.stringify({ mcp: mcpBookings }) });
+    },
   }),
 ];
