@@ -19,6 +19,8 @@ export const pack = {
   description: 'Ten classes of your choice, any day of the week.',
   currency: 'eur',
   unit_amount: 9000,
+  // a pack of classes: nothing to ship, so Stripe asks for no address
+  type: 'digital',
   purchasable: true,
 };
 
@@ -73,7 +75,7 @@ export const paymentSteps: Step[] = [
   step('the 10-class pack in the catalog', {
     check: async ({ service }) => {
       const doc = (await service.fetch(`/catalog/${pack._id}`).then(r => r.json()).catch(() => null)) as Record<string, unknown> | null;
-      return !!doc && doc['unit_amount'] === pack.unit_amount && doc['name'] === pack.name;
+      return !!doc && doc['unit_amount'] === pack.unit_amount && doc['name'] === pack.name && doc['type'] === pack.type;
     },
     apply: async ({ service }) => {
       await service.fetch(`/catalog/${pack._id}?wm=upsert`, { method: 'PUT', headers: json, body: JSON.stringify(pack) });
