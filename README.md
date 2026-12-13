@@ -36,7 +36,7 @@ You need [Node.js](https://nodejs.org) 22.18 or later and a free Ulabase service
 
 ```bash
 npx ulabase login --new-token
-npx ulabase app new --name my-studio --starter yoga-studio
+npx ulabase app new --name my-studio --from yoga-studio
 cd my-studio
 npm run dev
 ```
