@@ -5,7 +5,7 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 import { Link, Navigate } from 'react-router-dom';
-import { useAuth } from '@ulabase/kit-react';
+import { useAuth, takeReturnUrl } from '@ulabase/kit-react';
 import { environment } from '../../environments/environment';
 import DemoBanner from '../../studio/DemoBanner';
 import '../../studio/studio.css';
@@ -24,7 +24,8 @@ const CLASSES = [
 export default function StudioWelcome() {
   const { isAuthenticated, initializing } = useAuth();
   if (initializing) return null;
-  if (isAuthenticated) return <Navigate to="/home" replace />;
+  // signed in: back to the page the guard turned away, if any (a deep link), else the app
+  if (isAuthenticated) return <Navigate to={takeReturnUrl() ?? '/home'} replace />;
 
   const { emailRegistration, oauthLogin } = environment.features;
   const canJoin = emailRegistration || oauthLogin;
