@@ -46,3 +46,15 @@
   background: #134e4a; color: #ecfdf5; font-size: .9rem; text-align: center; }
 .demo-bar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .demo-bar-links { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; }
+
+/* Book from Claude */
+.studio-lead { max-width: 44rem; margin: 1rem 0 0; font-size: 1.1rem; line-height: 1.6; color: var(--color-text-muted); }
+.studio-steps { display: flex; flex-direction: column; gap: 1rem; max-width: 52rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.studio-steps li { position: relative; padding: 1.2rem 1.4rem 1.2rem 4rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; counter-increment: step; }
+.studio-steps li::before { content: counter(step); position: absolute; left: 1.2rem; top: 1.2rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.studio-steps h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.studio-steps p { margin: .4rem 0; line-height: 1.6; }
+.studio-code { display: inline-block; padding: .35rem .6rem; border-radius: 8px; background: #ecfdf5; color: #134e4a; font-size: .95rem; word-break: break-all; }
+.studio-note { max-width: 52rem; margin-top: 1.2rem; color: var(--color-text-muted); }
+.studio-tip { margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #134e4a; line-height: 1.55; }
+.studio-tip a { color: #0f766e; font-weight: 700; }

@@ -22,6 +22,7 @@ const Schedule = lazy(() => import('./pages/schedule/Schedule'));
 const MyBookings = lazy(() => import('./pages/bookings/MyBookings'));
 const Report = lazy(() => import('./pages/report/Report'));
 const Pack = lazy(() => import('./pages/pack/Pack'));
+const AskClaude = lazy(() => import('./pages/claude/AskClaude'));
 
 const { emailRegistration, passwordReset, oauthLogin, teamInvitations } = environment.features;
 
@@ -126,6 +127,7 @@ export const routes: RouteObject[] = [
       { path: 'bookings', element: <MyBookings /> },
       { path: 'report', element: <Report /> },
       { path: 'pack', element: <Pack /> },
+      { path: 'claude', element: <AskClaude /> },
       { path: 'teams', element: <Teams /> },
       { path: 'teams/new', element: <NewTeam /> },
       { path: 'teams/:id', element: <TeamDetail /> },

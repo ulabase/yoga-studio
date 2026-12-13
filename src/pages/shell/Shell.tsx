@@ -5,6 +5,7 @@ import { isJustSignedUp, setJustSignedUp } from '../../just-signed-up';
 import './Shell.css';
 import { renamed, since } from '../../episode';
 import DemoBanner from '../../studio/DemoBanner';
+import { environment } from '../../environments/environment';
 
 const STORAGE_KEY = 'rh-theme';
 
@@ -138,7 +139,9 @@ export default function Shell() {
               <NavLink to="/report" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Studio report</NavLink>
             )}
             {since(7) && <NavLink to="/pack" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Class packs</NavLink>}
-            {(!since(2) || since(6)) && <NavLink to="/teams" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Teams</NavLink>}
+            {since(8) && <NavLink to="/claude" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Ask Claude</NavLink>}
+            {/* the teams invite the teachers (episode 6): the studio's, not the public demo's members' */}
+            {(!since(2) || since(6)) && !environment.demo && <NavLink to="/teams" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Teams</NavLink>}
           </nav>
 
           <div className="header-actions">

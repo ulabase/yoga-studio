@@ -5,6 +5,20 @@
 import { step } from '@ulabase/cli';
 import type { ServiceClient, Step } from '@ulabase/cli';
 
+/**
+ * The studio's members: `member`, the role the setup gives its demo members, and `user`, the role
+ * Ulabase gives whoever signs up. Every permission of a member names both.
+ */
+export const MEMBERS = ['member', 'user'];
+
+/** True when the permission exists and names every role of MEMBERS. */
+export async function openToMembers(service: { fetch: (path: string) => Promise<Response> }, id: string): Promise<boolean> {
+  const res = await service.fetch(`/acl/${encodeURIComponent(id)}`).catch(() => null);
+  if (!res?.ok) return false;
+  const roles = ((await res.json()) as { roles?: string[] }).roles ?? [];
+  return MEMBERS.every(r => roles.includes(r));
+}
+
 const json = { 'Content-Type': 'application/json' };
 
 /** The bookings themselves: the reports and the live updates have permissions of their own. */
@@ -113,21 +127,21 @@ export const studioSteps: Step[] = [
     : []),
 
   step('members read the classes', {
-    check: ({ service }) => service.permissionExists('membersReadClasses'),
+    check: ({ service }) => openToMembers(service, 'membersReadClasses'),
     apply: ({ service }) =>
-      service.putPermission('membersReadClasses', { roles: ['member'], predicate: "path-prefix('/classes') and method(GET)", priority: 100 }),
+      service.putPermission('membersReadClasses', { roles: MEMBERS, predicate: "path-prefix('/classes') and method(GET)", priority: 100 }),
   }),
 
   // the rule of the series: a member books, and sees only their own bookings, from the app and
   // from an agent alike
   step('members book and see only their own bookings', {
     async check({ service }) {
-      const doc = (await service.fetch('/acl/membersBook').then(r => r.json()).catch(() => null)) as { predicate?: string } | null;
-      return doc?.predicate === BOOK;
+      const doc = (await service.fetch('/acl/membersBook').then(r => r.json()).catch(() => null)) as { predicate?: string; roles?: string[] } | null;
+      return doc?.predicate === BOOK && MEMBERS.every(r => doc.roles?.includes(r));
     },
     apply: ({ service }) =>
       service.putPermission('membersBook', {
-        roles: ['member'],
+        roles: MEMBERS,
         predicate: BOOK,
         priority: 100,
         mongo: { readFilter: { owner: '@user._id' }, writeFilter: { owner: '@user._id' }, mergeRequest: { owner: '@user._id' } },
@@ -146,10 +160,10 @@ export const studioSteps: Step[] = [
   // the free spots count every booking, so members run that report without their own filter;
   // it returns counts only, never who booked
   step('members see the free spots', {
-    check: ({ service }) => service.permissionExists('membersFreeSpots'),
+    check: ({ service }) => openToMembers(service, 'membersFreeSpots'),
     apply: ({ service }) =>
       service.putPermission('membersFreeSpots', {
-        roles: ['member'],
+        roles: MEMBERS,
         predicate: "path('/bookings/_aggrs/free-spots') and method(GET)",
         priority: 200,
       }),
@@ -175,10 +189,10 @@ export const studioSteps: Step[] = [
   }),
 
   step('members follow the live updates', {
-    check: ({ service }) => service.permissionExists('membersLiveSpots'),
+    check: ({ service }) => openToMembers(service, 'membersLiveSpots'),
     apply: ({ service }) =>
       service.putPermission('membersLiveSpots', {
-        roles: ['member'],
+        roles: MEMBERS,
         predicate: "path('/bookings/_streams/changes')",
         priority: 200,
       }),
@@ -208,9 +222,9 @@ export const studioSteps: Step[] = [
 
   // episode 8: a member books from Claude; the agent signs in as the member, with the same permissions
   step('members reach the MCP server', {
-    check: ({ service }) => service.permissionExists('membersMcp'),
+    check: ({ service }) => openToMembers(service, 'membersMcp'),
     apply: ({ service }) =>
-      service.putPermission('membersMcp', { roles: ['member'], predicate: "path-prefix('/mcp')", priority: 100 }),
+      service.putPermission('membersMcp', { roles: MEMBERS, predicate: "path-prefix('/mcp')", priority: 100 }),
   }),
 
   step('classes and bookings published on MCP', {

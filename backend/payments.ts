@@ -5,6 +5,7 @@
  * The two Stripe secrets come from the environment the first time (STRIPE_SECRET_KEY,
  * STRIPE_WEBHOOK_SECRET), or from the console's Stripe page: a saved one reads back as bullets.
  */
+import { MEMBERS, openToMembers } from './studio.ts';
 import { step, fromEnv, isRedacted, isApiError } from '@ulabase/cli';
 import type { AdminClient, FeatureConfig, Step } from '@ulabase/cli';
 
@@ -83,26 +84,26 @@ export const paymentSteps: Step[] = [
   }),
 
   step('members see what is for sale', {
-    check: ({ service }) => service.permissionExists('membersReadCatalog'),
+    check: ({ service }) => openToMembers(service, 'membersReadCatalog'),
     apply: ({ service }) =>
       service.putPermission('membersReadCatalog', {
-        roles: ['member'], predicate: "path-prefix('/catalog') and method(GET)", priority: 100,
+        roles: MEMBERS, predicate: "path-prefix('/catalog') and method(GET)", priority: 100,
         mongo: { readFilter: { purchasable: true } },
       }),
   }),
 
   // POST only: with PATCH a member could mark their own order paid
   step('members place an order', {
-    check: ({ service }) => service.permissionExists('membersOrder'),
+    check: ({ service }) => openToMembers(service, 'membersOrder'),
     apply: ({ service }) =>
-      service.putPermission('membersOrder', { roles: ['member'], predicate: 'path(/orders) and method(POST)', priority: 100 }),
+      service.putPermission('membersOrder', { roles: MEMBERS, predicate: 'path(/orders) and method(POST)', priority: 100 }),
   }),
 
   step('members read the orders they placed', {
-    check: ({ service }) => service.permissionExists('membersReadOrders'),
+    check: ({ service }) => openToMembers(service, 'membersReadOrders'),
     apply: ({ service }) =>
       service.putPermission('membersReadOrders', {
-        roles: ['member'], predicate: "path-prefix('/orders') and method(GET)", priority: 100,
+        roles: MEMBERS, predicate: "path-prefix('/orders') and method(GET)", priority: 100,
         mongo: { readFilter: { buyer_id: '@user._id' } },
       }),
   }),

@@ -2,6 +2,8 @@ import { useAuth } from '@ulabase/kit-react';
 import { since } from '../../episode';
 import { useSchedule } from '../../studio/data';
 import '../../studio/studio.css';
+import { environment } from '../../environments/environment';
+import { Link } from 'react-router-dom';
 
 /** The first screen of the studio: this week's classes, and from episode 3 a spot to book. */
 export default function Schedule() {
@@ -20,6 +22,13 @@ export default function Schedule() {
           </p>
         )}
       </header>
+      {environment.demo && (
+        <p className="studio-tip">
+          Tap <strong>Book</strong> to take a spot: it appears in <Link to="/bookings">My bookings</Link>, and only you
+          see it. Open this page in a second window and book there: the free spots change here at once. You can also{' '}
+          <Link to="/claude">book by asking Claude</Link>, or buy a <Link to="/pack">pack of ten classes</Link>.
+        </p>
+      )}
 
       {s.error && <p className="studio-error">{s.error}</p>}
 
