@@ -94,11 +94,12 @@ export function useSchedule() {
     void loadSpots();
   }, [loadClasses, loadMine, loadSpots]);
 
-  // every booking added or removed by anybody: the free spots are read again
+  // every booking added or removed by anybody: the free spots are read again, and the member's own
+  // bookings too, since one may come from elsewhere (another window, or Claude booking for them)
   useEffect(() => {
     if (!since(5)) return;
-    return auth.stream('/bookings/_streams/changes', { onEvent: () => void loadSpots() });
-  }, [auth, loadSpots]);
+    return auth.stream('/bookings/_streams/changes', { onEvent: () => void Promise.all([loadSpots(), loadMine()]) });
+  }, [auth, loadSpots, loadMine]);
 
   const book = async (classId: string) => {
     setBusy(classId);
