@@ -40,3 +40,9 @@
 .studio-report-num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .studio-pack { max-width: 760px; }
 .studio-price { margin: .5rem 0 0; font-size: 1.6rem; font-weight: 800; color: #0f766e; }
+
+/* The bar of the public demo */
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.4rem; padding: .55rem 1rem;
+  background: #134e4a; color: #ecfdf5; font-size: .9rem; text-align: center; }
+.demo-bar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.demo-bar-links { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; }

@@ -13,6 +13,7 @@ const Accept = lazy(() => import('./pages/invitations/accept/Accept'));
 const Shell = lazy(() => import('./pages/shell/Shell'));
 const Home = lazy(() => import('./pages/home/Home'));
 const Welcome = lazy(() => import('./pages/welcome/Welcome'));
+const StudioWelcome = lazy(() => import('./pages/welcome/StudioWelcome'));
 const Teams = lazy(() => import('./pages/teams/Teams'));
 const NewTeam = lazy(() => import('./pages/teams/new/NewTeam'));
 const TeamDetail = lazy(() => import('./pages/teams/detail/TeamDetail'));
@@ -104,15 +105,11 @@ export const routes: RouteObject[] = [
         ),
       }))
     : []),
-  // The public first page: what the app is and the service it runs on. A signed-in user who
+  // The public first page: the starter's until episode 2, then the studio's. A signed-in user who
   // lands here goes on to /home.
   {
     path: '/',
-    element: (
-      <SuspenseWrapper>
-        <Welcome />
-      </SuspenseWrapper>
-    ),
+    element: <SuspenseWrapper>{since(2) ? <StudioWelcome /> : <Welcome />}</SuspenseWrapper>,
   },
   // The app, inside the signed-in frame. No path of its own: its pages keep theirs.
   {
@@ -135,5 +132,5 @@ export const routes: RouteObject[] = [
       { path: 'account', element: <Account /> },
     ],
   },
-  { path: '*', element: <Welcome /> },
+  { path: '*', element: <SuspenseWrapper>{since(2) ? <StudioWelcome /> : <Welcome />}</SuspenseWrapper> },
 ];

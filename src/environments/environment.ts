@@ -10,6 +10,9 @@ export const environment = {
   // `npm run dev`, .env.production for `npm run build`. `npx ulabase setup --srv <srvid>` writes
   // the first. Empty shows the "configure your service" screen.
   apiUrl: viteEnv?.VITE_API_URL ?? '',
+  // The public demo at yoga.ulabase.net: VITE_DEMO=1 shows the bar that says so, and the note on
+  // the first page. Off in the videos and in the apps made from this starter.
+  demo: viteEnv?.VITE_DEMO === '1',
   features: {
     emailRegistration: true,
     passwordReset: true,

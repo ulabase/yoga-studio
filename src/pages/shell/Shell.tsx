@@ -4,6 +4,7 @@ import { useAuth } from '@ulabase/kit-react';
 import { isJustSignedUp, setJustSignedUp } from '../../just-signed-up';
 import './Shell.css';
 import { renamed, since } from '../../episode';
+import DemoBanner from '../../studio/DemoBanner';
 
 const STORAGE_KEY = 'rh-theme';
 
@@ -120,6 +121,7 @@ export default function Shell() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <DemoBanner />
 
       <div className="layout">
         {navigating && (
