@@ -4,6 +4,9 @@ The app of the video series **Build a yoga studio app with Ulabase**: a small yo
 members sign up, see this week's classes, book a spot, and can book from Claude too. The studio
 sees how full each class is.
 
+**Try it live: [yoga.ulabase.net](https://yoga.ulabase.net)** (payments in Stripe's test mode: pay with the
+card 4242 4242 4242 4242).
+
 It is a React app on a [Ulabase](https://ulabase.com) service, started from the
 [React starter](https://github.com/ulabase/starter-react). The backend is a folder of setup files,
 written by an AI coding agent: there is no server of yours to write, deploy or pay for.
