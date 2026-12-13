@@ -1,23 +1,25 @@
 /* The studio's public first page; the cards come from studio.css. */
 .sw { min-height: 100vh; background: var(--color-bg); color: var(--color-text); }
-.sw-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1100px; margin: 0 auto; padding: 1.2rem 1.5rem; }
+.sw-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1100px; margin: 0 auto; padding: .8rem 1.5rem; }
 .sw-logo { font-weight: 800; font-size: 1.15rem; letter-spacing: .14em; text-transform: uppercase; color: #0f766e; }
 .sw-nav { display: flex; gap: .6rem; }
-.sw-main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 3rem; }
-.sw-hero h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.025em; }
-.sw-lead { max-width: 38rem; margin: 1rem 0 0; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); }
-.sw-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
-.sw-title { margin: 0 0 1rem; font-size: 1.4rem; }
-.sw-classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.sw-class { grid-template-columns: 5.2rem 1fr; }
+.sw-main { max-width: 1100px; margin: 0 auto; padding: .8rem 1.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.8rem; }
+.sw-hero h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.08; letter-spacing: -.025em; }
+.sw-lead { max-width: 44rem; margin: .7rem 0 0; font-size: 1.1rem; line-height: 1.6; color: var(--color-text-muted); }
+.sw-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.1rem; }
+.sw-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: start; }
+.sw-demo { font-size: .95rem; }
+.sw-title { margin: 0 0 .7rem; font-size: 1.3rem; }
+.sw-classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.sw-class { grid-template-columns: 4.6rem 1fr; }
 .sw-class h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
-.sw-demo { padding: 1.5rem 1.6rem; border-radius: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #134e4a; line-height: 1.6; }
+.sw-demo { padding: 1rem 1.3rem; border-radius: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #134e4a; line-height: 1.6; }
 .sw-demo h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
-.sw-demo p { margin: 0 0 .8rem; }
+.sw-demo p { margin: 0 0 .5rem; }
 .sw-demo code { padding: .1rem .4rem; border-radius: 6px; background: #fff; font-weight: 700; white-space: nowrap; }
 .sw-links { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 0; }
 .sw-links a { color: #0f766e; font-weight: 700; }
-@media (max-width: 900px) { .sw-classes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .sw-classes { grid-template-columns: repeat(2, 1fr); } .sw-top { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
   .sw-classes { grid-template-columns: 1fr; }
   .sw-nav .btn-secondary { display: none; }

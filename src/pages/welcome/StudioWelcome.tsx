@@ -41,6 +41,7 @@ export default function StudioWelcome() {
       </header>
 
       <main className="sw-main">
+        <div className="sw-top">
         <section className="sw-hero">
           <p className="studio-kicker">A small yoga studio</p>
           <h1>Book your class in a tap.</h1>
@@ -53,6 +54,25 @@ export default function StudioWelcome() {
             <Link to="/auth/login" className="btn-secondary">Sign in</Link>
           </div>
         </section>
+        {environment.demo && <aside className="sw-demo" aria-label="About this demo">
+          <h2>A demo of Ulabase</h2>
+          <p>
+            Yoga Studio is a demo of <a href="https://ulabase.com">Ulabase</a>, the backend that gives apps their core
+            APIs. It is a real app, built step by step in a video series: sign-up,
+            bookings that only their owner sees, free spots that update live, a weekly report and payments. Join
+            with your own email address: you will receive a confirmation link.
+          </p>
+          <p>
+            Payments run in Stripe's test mode, and no money is taken. To buy the class pack, pay with the card{' '}
+            <code>4242 4242 4242 4242</code>, any future date and any CVC.
+          </p>
+          <p className="sw-links">
+            <a href="https://ulabase.com/videos">Watch the video series</a>
+            <a href="https://github.com/ulabase/starter-yoga-studio">The code on GitHub</a>
+            <a href="https://ulabase.com">Ulabase</a>
+          </p>
+        </aside>}
+        </div>
 
         <section aria-labelledby="sw-week">
           <h2 id="sw-week" className="sw-title">This week</h2>
@@ -75,24 +95,7 @@ export default function StudioWelcome() {
           </div>
         </section>
 
-        {environment.demo && <aside className="sw-demo" aria-label="About this demo">
-          <h2>A demo of Ulabase</h2>
-          <p>
-            Yoga Studio is a demo of <a href="https://ulabase.com">Ulabase</a>, the backend that gives apps their core
-            APIs. It is a real app, built step by step in a video series: sign-up,
-            bookings that only their owner sees, free spots that update live, a weekly report and payments. Join
-            with your own email address: you will receive a confirmation link.
-          </p>
-          <p>
-            Payments run in Stripe's test mode, and no money is taken. To buy the class pack, pay with the card{' '}
-            <code>4242 4242 4242 4242</code>, any future date and any CVC.
-          </p>
-          <p className="sw-links">
-            <a href="https://ulabase.com/videos">Watch the video series</a>
-            <a href="https://github.com/ulabase/starter-yoga-studio">The code on GitHub</a>
-            <a href="https://ulabase.com">Ulabase</a>
-          </p>
-        </aside>}
+
       </main>
     </div>
   );

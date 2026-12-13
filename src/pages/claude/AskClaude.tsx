@@ -22,11 +22,11 @@ export default function AskClaude() {
         <li>
           <h2>Add the studio to Claude</h2>
           <p>
-            In <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a> or in the Claude app:{' '}
-            <strong>Settings → Connectors → Add custom connector</strong>. Name it <em>Yoga Studio</em> and paste this
-            address:
+            In the Claude app: <strong>Plugins → Add → Add custom connector</strong> (on{' '}
+            <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a>: Settings → Connectors →
+            Add custom connector). Name it <em>Yoga Studio</em> and paste this
+            address: <code className="studio-code">{mcp}</code>
           </p>
-          <p><code className="studio-code">{mcp}</code></p>
         </li>
         <li>
           <h2>Sign in</h2>
@@ -37,10 +37,11 @@ export default function AskClaude() {
         </li>
         <li>
           <h2>Ask</h2>
-          <p>In a new chat, try:</p>
-          <p><code className="studio-code">Book me on Thursday's yoga class.</code></p>
-          <p><code className="studio-code">Which of my classes are booked this week?</code></p>
-          <p>Your booking appears in <em>My bookings</em>, and the free spots change for everyone.</p>
+          <p>
+            In a new chat, try <code className="studio-code">Book me on Thursday's yoga class.</code> or{' '}
+            <code className="studio-code">Which of my classes are booked this week?</code> Your booking appears in{' '}
+            <em>My bookings</em>, and the free spots change for everyone.
+          </p>
         </li>
       </ol>
 

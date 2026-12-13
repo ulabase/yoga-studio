@@ -24,9 +24,8 @@ export default function Schedule() {
       </header>
       {environment.demo && (
         <p className="studio-tip">
-          Tap <strong>Book</strong> to take a spot: it appears in <Link to="/bookings">My bookings</Link>, and only you
-          see it. Open this page in a second window and book there: the free spots change here at once. You can also{' '}
-          <Link to="/claude">book by asking Claude</Link>, or buy a <Link to="/pack">pack of ten classes</Link>.
+          Tap <strong>Book</strong> to take a spot, only you see it in <Link to="/bookings">My bookings</Link>. Book in a
+          second window too: the free spots change here at once. Or <Link to="/claude">ask Claude</Link> to book for you.
         </p>
       )}
 
