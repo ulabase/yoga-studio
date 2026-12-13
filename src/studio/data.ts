@@ -13,14 +13,16 @@ export function isoWeek(date: Date): string {
 }
 
 /**
- * The week the studio's schedule is for: the current one. `?week=2026-W51` fixes another one for
+ * The week the studio's schedule is for: the current one, or next week's on Sunday. `?week=2026-W51` fixes another one for
  * the tab, as the recordings of the video series do.
  */
 function chosenWeek(): string {
-  if (typeof window === 'undefined') return isoWeek(new Date());
+  // the classes run Monday to Saturday: on Sunday the schedule is already next week's
+  const upcoming = isoWeek(new Date(Date.now() + 86400000));
+  if (typeof window === 'undefined') return upcoming;
   const asked = new URLSearchParams(window.location.search).get('week');
   if (asked && /^\d{4}-W\d{2}$/.test(asked)) sessionStorage.setItem('yoga.week', asked);
-  return sessionStorage.getItem('yoga.week') ?? isoWeek(new Date());
+  return sessionStorage.getItem('yoga.week') ?? upcoming;
 }
 
 export const WEEK = chosenWeek();

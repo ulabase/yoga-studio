@@ -66,7 +66,11 @@ export const aggregations = [
 
 /** What an AI agent reads about each collection, to pick the right one (episode 8). */
 const mcpClasses = { enabled: true, description: "This week's classes of the studio: title, weekday, time, teacher and seats." };
-const mcpBookings = { enabled: true, description: 'The bookings of the signed-in member: one document per booked class, with classId.' };
+const mcpBookings = {
+  enabled: true,
+  description:
+    'The bookings of the signed-in member: one document per booked class, with classId and week, the ISO week of the class (for example 2026-W51). A booking without week is not shown in the app.',
+};
 
 /** The live updates: every booking added or removed, without who made it. */
 export const streams = [
