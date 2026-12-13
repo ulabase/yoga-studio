@@ -58,6 +58,23 @@
 .studio-note { max-width: 52rem; margin: .8rem 0 0; color: var(--color-text-muted); }
 .studio-tip { margin: 0 0 1rem; padding: .6rem 1rem; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #134e4a; line-height: 1.55; }
 .studio-tip a { color: #0f766e; font-weight: 700; }
-/* with the bar on top, the frame below it fills the rest of the window, not a whole window more */
-.demo-bar + .layout { min-height: calc(100vh - var(--demo-bar-h, 2.5rem)); }
-.demo-bar { min-height: 2.5rem; box-sizing: border-box; }
+/* with the bar on top, bar and frame share the window, however many lines the bar takes */
+#root:has(> .demo-bar) { display: flex; flex-direction: column; min-height: 100vh; }
+.demo-bar + .layout { min-height: 0; flex: 1; }
+
+/* Narrow cards (two columns on a laptop): the middle column gives way, the button never wraps or
+   covers the free spots, and the bar shrinks before the label does */
+.studio-card { grid-template-columns: 4.6rem minmax(0, 1fr) auto; }
+.studio-body { min-width: 0; }
+.studio-body h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.studio-spots { min-width: 0; gap: .6rem; }
+.studio-bar { flex: 1 1 3rem; max-width: 8rem; min-width: 2.5rem; }
+.studio-spots-label { font-size: .9rem; }
+.studio-btn { white-space: nowrap; min-width: 0; padding: .65rem 1rem; }
+/* air between the free spots and the button, and one width for Book and Booked, so they line up */
+.studio-card { column-gap: 1.25rem; container-type: inline-size; }
+.studio-action .studio-btn { min-width: 6.4rem; padding: .6rem .8rem; text-align: center; }
+/* a narrow card keeps the number of free spots and drops the bar */
+@container (max-width: 30rem) {
+  .studio-bar { display: none; }
+}

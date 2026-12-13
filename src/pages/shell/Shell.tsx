@@ -139,7 +139,7 @@ export default function Shell() {
               <NavLink to="/report" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Studio report</NavLink>
             )}
             {since(7) && <NavLink to="/pack" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Class packs</NavLink>}
-            {since(8) && <NavLink to="/claude" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Ask Claude</NavLink>}
+            {since(8) && <NavLink to="/ai" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Ask AI</NavLink>}
             {/* the teams invite the teachers (episode 6): the studio's, not the public demo's members' */}
             {(!since(2) || since(6)) && !environment.demo && <NavLink to="/teams" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Teams</NavLink>}
           </nav>

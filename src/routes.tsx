@@ -127,6 +127,8 @@ export const routes: RouteObject[] = [
       { path: 'bookings', element: <MyBookings /> },
       { path: 'report', element: <Report /> },
       { path: 'pack', element: <Pack /> },
+      { path: 'ai', element: <AskClaude /> },
+      // the first address of the page, in links already shared
       { path: 'claude', element: <AskClaude /> },
       { path: 'teams', element: <Teams /> },
       { path: 'teams/new', element: <NewTeam /> },

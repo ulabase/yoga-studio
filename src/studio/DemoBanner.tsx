@@ -7,8 +7,7 @@ export default function DemoBanner() {
   return (
     <div className="demo-bar" role="note">
       <span>
-        <strong>A live demo of <a href="https://ulabase.com">Ulabase</a>.</strong> Payments are in test mode: pay with
-        the card 4242 4242 4242 4242.
+        <strong>A live demo of <a href="https://ulabase.com">Ulabase</a>.</strong> Test payments: card 4242 4242 4242 4242.
       </span>
       <span className="demo-bar-links">
         <a href="https://ulabase.com/videos">How it was built, in videos</a>
