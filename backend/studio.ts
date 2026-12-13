@@ -5,9 +5,6 @@
 import { step } from '@ulabase/cli';
 import type { ServiceClient, Step } from '@ulabase/cli';
 
-/** The week the demo lives in, ISO style. Bookings carry it, the reports take it as a parameter. */
-export const WEEK = process.env.STUDIO_WEEK ?? '2026-W51';
-
 const json = { 'Content-Type': 'application/json' };
 
 /** The bookings themselves: the reports and the live updates have permissions of their own. */

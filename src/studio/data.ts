@@ -2,8 +2,28 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@ulabase/kit-react';
 import { since } from '../episode';
 
-/** The week the studio's schedule is for, as the bookings and the reports name it. */
-export const WEEK = '2026-W51';
+/** The ISO week of a date, as the bookings and the reports name it: 2026-W51. */
+export function isoWeek(date: Date): string {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  // the Thursday of the date's week decides the year the week belongs to
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2, '0')}`;
+}
+
+/**
+ * The week the studio's schedule is for: the current one. `?week=2026-W51` fixes another one for
+ * the tab, as the recordings of the video series do.
+ */
+function chosenWeek(): string {
+  if (typeof window === 'undefined') return isoWeek(new Date());
+  const asked = new URLSearchParams(window.location.search).get('week');
+  if (asked && /^\d{4}-W\d{2}$/.test(asked)) sessionStorage.setItem('yoga.week', asked);
+  return sessionStorage.getItem('yoga.week') ?? isoWeek(new Date());
+}
+
+export const WEEK = chosenWeek();
 
 export interface YogaClass {
   _id: string;
