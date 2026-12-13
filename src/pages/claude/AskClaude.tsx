@@ -24,8 +24,8 @@ export default function AskClaude() {
           <p>
             In the Claude app: <strong>Plugins → Add → Add custom connector</strong> (on{' '}
             <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a>: Settings → Connectors →
-            Add custom connector). Name it <em>Yoga Studio</em> and paste this
-            address: <code className="studio-code">{mcp}</code>
+            Add custom connector). Paste this address: <code className="studio-code">{mcp}</code>, then change the
+            name Claude suggests, <em>Ulabase MCP</em>, to <em>Yoga Studio</em>.
           </p>
         </li>
         <li>
